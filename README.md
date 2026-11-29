@@ -1,2 +1,59 @@
-# kasanova-ecosystem-dapps
-Community dapp listings for the Kasanova browser. Submit your project through a reviewed pull request.
+# Kasanova Ecosystem dApps
+
+Community listings for the [Kasanova dapp browser](https://kasanova.app/dapps).
+Submit your project through a pull request, just like the
+[ecosystem faucet](https://github.com/kasanova-io/kasanova-ecosystem-faucet).
+
+## Add your dapp
+
+1. Fork this repository.
+2. Copy `TEMPLATE.json` to `dapps/your-dapp.json`.
+3. Replace the example metadata. Use your public mainnet URL in `url`; optionally
+   provide a separate testnet deployment in `dev_url`.
+4. Install the validator: `python -m pip install -r requirements.txt`.
+5. Run `python scripts/catalog.py` and include the resulting `catalog.json`.
+6. Open a pull request targeting `dev`. Explain what your dapp does and how to test it in Kasanova.
+
+The filename must match the stable `id`. Use a brief plain-text description,
+a lowercase category such as `defi`, `games`, `nft`, `social`, `education`,
+`marketplace`, `tools`, or `infrastructure`, and declare the chain layer.
+The current native browser supports `l1`; other layers appear only when the
+backend's supported-layer configuration enables them.
+URLs must use public HTTPS origins without embedded credentials. `icon_url`
+and `dev_url` may be omitted or empty. Your project must own or have permission
+to use its name, artwork, and destinations.
+
+## Review and publication
+
+Maintainers review project ownership, destinations, mobile usability, wallet
+connection, and any signing flow. Passing automated validation alone is not
+approval. Listings are discovery entries, not a security endorsement.
+
+Reviewed changes follow `feature → dev → release/<version> → main` with regular
+merge commits. The backend refreshes the published `main/catalog.json` every
+five minutes; the website reads the same environment-filtered backend catalog.
+This integration must be deployed before a registry change can reach users.
+
+Kasanova controls featured placement, ordering, environment availability, and
+iOS release restrictions. Those controls cannot be set in a submitted listing.
+Existing listings keep their current availability when imported. Newly approved
+projects use the backend's normal environment and release policies.
+
+## Update or remove a listing
+
+Edit the existing JSON file and rebuild the catalog. To request removal, delete
+the file and rebuild. Keep the same ID for metadata updates. Explain domain or
+ownership changes in the PR so maintainers can review the new origin.
+
+If GitHub is unavailable or a catalog is invalid, the backend keeps its last
+valid catalog. A packaged snapshot provides the cold-start fallback.
+
+## Checks
+
+```sh
+python scripts/catalog.py --check
+python -m unittest discover -s tests
+```
+
+The catalog contains data only. Never add scripts, wallet secrets, credentials,
+transaction payloads, or environment and feature controls to a listing.

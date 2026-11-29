@@ -1,0 +1,10 @@
+{
+  "id": "the-lucky-chamber",
+  "name": "The Lucky Chamber",
+  "description": "Kaspian Roulette game on Kaspa L1",
+  "url": "https://theluckychamber.com",
+  "icon_url": "https://dev.theluckychamber.com/icon.svg?icon.b101a139.svg",
+  "category": "games",
+  "layer": "l1",
+  "dev_url": "https://dev.theluckychamber.com"
+}

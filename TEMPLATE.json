@@ -1,0 +1,10 @@
+{
+  "id": "your-dapp",
+  "name": "Your dapp",
+  "description": "One sentence about what people can do with your dapp.",
+  "url": "https://your-dapp.example",
+  "dev_url": "https://testnet.your-dapp.example",
+  "icon_url": "https://your-dapp.example/icon.png",
+  "category": "tools",
+  "layer": "l1"
+}

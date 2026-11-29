@@ -1,0 +1,9 @@
+{
+  "id": "kasmart",
+  "name": "KasMart",
+  "description": "Decentralized Marketplace. Trade with crypto, build your reputation",
+  "url": "https://kasmart.org/marketplace",
+  "icon_url": "https://pbs.twimg.com/media/G_hCHiqXIAAwd9h.jpg",
+  "category": "marketplace",
+  "layer": "l1"
+}

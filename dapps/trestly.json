@@ -1,0 +1,10 @@
+{
+  "id": "trestly",
+  "name": "Trestly",
+  "description": "Bridge and swap kUSDT on Kaspa.",
+  "url": "https://trestly.io",
+  "icon_url": "https://trestly.io/apple-touch-icon.png",
+  "category": "defi",
+  "layer": "l1",
+  "dev_url": "https://testnet.trestly.io"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "kaspa-university",
+  "name": "Kaspa University",
+  "description": "Learn BlockDAG. Earn KAS.",
+  "url": "https://kaspa.university/",
+  "icon_url": "https://kaspa.university/assets/ku_hexagon_logo_zoomed-ByBgPNbH.png",
+  "category": "education",
+  "layer": "l1"
+}
