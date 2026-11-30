@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "dapps": [
+    {
+      "id": "k-social",
+      "name": "K-Social",
+      "description": "K - Your voice. Your ideas. Uncensored.",
+      "url": "https://k-social.network/",
+      "icon_url": "https://raw.githubusercontent.com/thesheepcat/K/master/public/Kaspa-logo.svg",
+      "dev_url": "",
+      "category": "social",
+      "layer": "l1"
+    },
+    {
+      "id": "kasmart",
+      "name": "KasMart",
+      "description": "Decentralized Marketplace. Trade with crypto, build your reputation",
+      "url": "https://kasmart.org/marketplace",
+      "icon_url": "https://pbs.twimg.com/media/G_hCHiqXIAAwd9h.jpg",
+      "dev_url": "",
+      "category": "marketplace",
+      "layer": "l1"
+    },
+    {
+      "id": "kaspa-university",
+      "name": "Kaspa University",
+      "description": "Learn BlockDAG. Earn KAS.",
+      "url": "https://kaspa.university/",
+      "icon_url": "https://kaspa.university/assets/ku_hexagon_logo_zoomed-ByBgPNbH.png",
+      "dev_url": "",
+      "category": "education",
+      "layer": "l1"
+    },
+    {
+      "id": "kaspixel",
+      "name": "KasPixel",
+      "description": "Connect, Place, and Make Your Mark",
+      "url": "https://kaspixel.xyz/",
+      "icon_url": "",
+      "dev_url": "",
+      "category": "social",
+      "layer": "l1"
+    },
+    {
+      "id": "the-lucky-chamber",
+      "name": "The Lucky Chamber",
+      "description": "Kaspian Roulette game on Kaspa L1",
+      "url": "https://theluckychamber.com",
+      "icon_url": "https://dev.theluckychamber.com/icon.svg?icon.b101a139.svg",
+      "dev_url": "https://dev.theluckychamber.com",
+      "category": "games",
+      "layer": "l1"
+    },
+    {
+      "id": "trestly",
+      "name": "Trestly",
+      "description": "Bridge and swap kUSDT on Kaspa.",
+      "url": "https://trestly.io",
+      "icon_url": "https://trestly.io/apple-touch-icon.png",
+      "dev_url": "https://testnet.trestly.io",
+      "category": "defi",
+      "layer": "l1"
+    }
+  ]
+}
