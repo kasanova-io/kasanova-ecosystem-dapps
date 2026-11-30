@@ -18,7 +18,7 @@ The filename must match the stable `id`. Use a brief plain-text description,
 a lowercase category such as `defi`, `games`, `nft`, `social`, `education`,
 `marketplace`, `tools`, or `infrastructure`, and declare the chain layer.
 The current native browser supports `l1`; other layers appear only when the
-backend's supported-layer configuration enables them.
+Open Dap service's supported-layer configuration enables them.
 URLs must use public HTTPS origins without embedded credentials. `icon_url`
 and `dev_url` may be omitted or empty. Your project must own or have permission
 to use its name, artwork, and destinations.
@@ -30,14 +30,15 @@ connection, and any signing flow. Passing automated validation alone is not
 approval. Listings are discovery entries, not a security endorsement.
 
 Reviewed changes follow `feature → dev → release/<version> → main` with regular
-merge commits. The backend refreshes the published `main/catalog.json` every
-five minutes; the website reads the same environment-filtered backend catalog.
+merge commits. The independent Open Dap service refreshes the published
+`main/catalog.json` every five minutes; the website and wallet read its
+environment-filtered catalog directly.
 This integration must be deployed before a registry change can reach users.
 
 Kasanova controls featured placement, ordering, environment availability, and
 iOS release restrictions. Those controls cannot be set in a submitted listing.
 Existing listings keep their current availability when imported. Newly approved
-projects use the backend's normal environment and release policies.
+projects use Open Dap's normal environment and release policies.
 
 ## Update or remove a listing
 
@@ -45,8 +46,9 @@ Edit the existing JSON file and rebuild the catalog. To request removal, delete
 the file and rebuild. Keep the same ID for metadata updates. Explain domain or
 ownership changes in the PR so maintainers can review the new origin.
 
-If GitHub is unavailable or a catalog is invalid, the backend keeps its last
-valid catalog. A packaged snapshot provides the cold-start fallback.
+If GitHub is unavailable or a catalog is invalid, Open Dap keeps its last valid
+catalog in durable storage, including removals across restarts. A packaged
+snapshot is used only before the service has saved its first valid catalog.
 
 ## Checks
 
