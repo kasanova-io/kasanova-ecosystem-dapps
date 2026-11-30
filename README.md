@@ -36,10 +36,10 @@ Read-only projects can be listed without requesting wallet access.
 - [Vanilla JavaScript example](https://github.com/kasanova-io/dapp-sdk/blob/main/examples/vanilla/index.html)
 - [React example](https://github.com/kasanova-io/dapp-sdk/blob/main/examples/react/KasanovaWallet.tsx)
 
-### Test before submitting
+### Test before publishing
 
-1. Provide a public HTTPS test deployment in `dev_url` and ask maintainers to
-   enable that origin in the DEV catalog. Provider access and deep links require
+1. Include a public HTTPS test deployment in `dev_url` in a draft PR and ask
+   maintainers to enable that origin for DEV review. Provider access and deep links require
    an approved origin; SDK installation alone does not enable them.
 2. Open the project from Kasanova's DEV browser with a TN10 wallet. Check
    `getNetwork()` before building any network-specific request. The site cannot
