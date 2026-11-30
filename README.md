@@ -4,6 +4,54 @@ Community listings for the [Kasanova dapp browser](https://kasanova.app/dapps).
 Submit your project through a pull request, just like the
 [ecosystem faucet](https://github.com/kasanova-io/kasanova-ecosystem-faucet).
 
+## Connect your dapp to Kasanova
+
+Use the [Kasanova dApp SDK](https://github.com/kasanova-io/dapp-sdk#quick-start)
+for TypeScript types, wallet detection and connection helpers:
+
+```sh
+npm install @kasanovaio/dapp-sdk
+```
+
+Call this from your **Connect wallet** button inside Kasanova's dapp browser:
+
+```ts
+import { waitForKasware } from '@kasanovaio/dapp-sdk';
+
+export async function connectKasanova() {
+  const wallet = await waitForKasware();
+  const [address] = await wallet.requestAccounts();
+  if (!address) throw new Error('Wallet connection was declined.');
+  return { address, network: await wallet.getNetwork(), wallet };
+}
+```
+
+Handle rejected requests in your UI. The provider is injected in Kasanova's
+browser; opening your site in an ordinary mobile browser does not inject it.
+The SDK is optional if you already use the supported `window.kasware` methods.
+Read-only projects can be listed without requesting wallet access.
+
+- [SDK package](https://www.npmjs.com/package/@kasanovaio/dapp-sdk)
+- [Supported methods and limitations](https://github.com/kasanova-io/dapp-sdk#api-reference-windowkasware)
+- [Vanilla JavaScript example](https://github.com/kasanova-io/dapp-sdk/blob/main/examples/vanilla/index.html)
+- [React example](https://github.com/kasanova-io/dapp-sdk/blob/main/examples/react/KasanovaWallet.tsx)
+
+### Test before publishing
+
+1. Include a public HTTPS test deployment in `dev_url` in a draft PR and ask
+   maintainers to enable that origin for DEV review. Provider access and deep links require
+   an approved origin; SDK installation alone does not enable them.
+2. Open the project from Kasanova's DEV browser with a TN10 wallet. Check
+   `getNetwork()` before building any network-specific request. The site cannot
+   switch the wallet's network through the SDK.
+3. Test connection approval and rejection, account/network changes, and any
+   signing flow your project uses. Keep the wallet's approval controls in the
+   journey. Include the expected result and reproduction steps in your PR.
+4. Use your public mainnet URL in `url`. Explain additional redirect or signing
+   origins in the PR so maintainers can review them.
+
+For integration help, use the [SDK issue tracker](https://github.com/kasanova-io/dapp-sdk/issues).
+
 ## Add your dapp
 
 1. Fork this repository.
