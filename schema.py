@@ -3,15 +3,15 @@
 import ipaddress
 import re
 from typing import Annotated, Literal
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
+import idna
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 def public_https_url(value: str) -> str:
-    """Validate links without requesting contributor-controlled destinations."""
+    """Validate and canonicalize links without requesting their destinations."""
     uri = urlsplit(value)
     host = (uri.hostname or "").rstrip(".")
-    host = host.encode("idna").decode("ascii").rstrip(".")
     if (
         uri.scheme != "https"
         or not host
@@ -20,21 +20,32 @@ def public_https_url(value: str) -> str:
         or any(ord(char) <= 32 or ord(char) == 127 for char in value)
         or "\\" in value
         or "%" in host
-        or "." not in host
-        or host.lower().endswith((".localhost", ".local", ".internal"))
     ):
         raise ValueError("A public HTTPS URL without credentials is required")
     try:
         address = ipaddress.ip_address(host)
     except ValueError:
         address = None
-    if (address is not None and not address.is_global) or (
-        address is None
-        and re.fullmatch(r"(?:[0-9]+|0[xX][0-9a-fA-F]*)", host.rsplit(".", 1)[-1])
+        # Match browsers' non-transitional UTS #46 mapping, including ß.
+        host = idna.encode(host, uts46=True, std3_rules=True).decode("ascii").rstrip(".")
+    host = host.lower()
+    if address is not None:
+        if not address.is_global:
+            raise ValueError("Private IP addresses are not allowed")
+        host = address.compressed
+    elif (
+        "." not in host
+        or host.endswith((".localhost", ".local", ".internal"))
+        or re.fullmatch(r"(?:[0-9]+|0[xX][0-9a-fA-F]*)", host.rsplit(".", 1)[-1])
     ):
-        raise ValueError("Private IP addresses are not allowed")
-    _ = uri.port
-    return value
+        raise ValueError("A public HTTPS hostname is required")
+    authority = f"[{host}]" if address is not None and address.version == 6 else host
+    if uri.port is not None and uri.port != 443:
+        authority += f":{uri.port}"
+    canonical = urlunsplit((uri.scheme, authority, uri.path, uri.query, uri.fragment))
+    if len(canonical) > 2048:
+        raise ValueError("URL exceeds 2048 characters after hostname normalization")
+    return canonical
 
 
 class CommunityDapp(BaseModel):
