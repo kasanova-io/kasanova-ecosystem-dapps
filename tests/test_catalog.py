@@ -42,3 +42,29 @@ class CatalogTests(unittest.TestCase):
         ):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 CommunityDapp.model_validate({**sample, "url": url})
+
+
+    def test_idn_urls_use_browser_canonical_hostnames(self):
+        sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+        for submitted, canonical in (
+            ("https://bücher.example/path?q=1#section", "https://xn--bcher-kva.example/path?q=1#section"),
+            ("https://faß.example", "https://xn--fa-hia.example"),
+            ("https://ＢÜＣＨＥＲ.example。:443/a", "https://xn--bcher-kva.example/a"),
+            ("https://xn--bcher-kva.example", "https://xn--bcher-kva.example"),
+            ("https://bücher.example:8443", "https://xn--bcher-kva.example:8443"),
+        ):
+            with self.subTest(submitted=submitted):
+                entry = CommunityDapp.model_validate({**sample, "url": submitted})
+                self.assertEqual(entry.url, canonical)
+                self.assertEqual(
+                    CommunityDapp.model_validate({**sample, "dev_url": submitted}).dev_url,
+                    canonical,
+                )
+
+    def test_unicode_and_punycode_destinations_are_duplicates(self):
+        sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+        with self.assertRaises(ValueError):
+            CatalogDocument.model_validate({"version": 1, "dapps": [
+                {**sample, "id": "unicode", "url": "https://bücher.example"},
+                {**sample, "id": "ascii", "url": "https://xn--bcher-kva.example"},
+            ]})
