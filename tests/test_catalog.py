@@ -1,0 +1,44 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.catalog import ROOT, build
+from schema import CommunityDapp, CatalogDocument
+
+
+class CatalogTests(unittest.TestCase):
+    def test_catalog_is_current(self):
+        self.assertEqual(build(), (ROOT / "catalog.json").read_text())
+
+    def test_filename_must_match_id(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+            (Path(directory) / "wrong.json").write_text(json.dumps(sample))
+            with self.assertRaises(ValueError):
+                build(Path(directory))
+
+    def test_operator_controls_and_bad_destinations_are_rejected(self):
+        sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+        for changes in (
+            {"featured": True}, {"enabled_in": ["prod"]}, {"ios_requires_distribution": False},
+            {"url": "https://user@project.example"}, {"url": "http://project.example"},
+            {"url": "https://127.0.0.1"}, {"id": "../escape"},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                CommunityDapp.model_validate({**sample, **changes})
+
+    def test_duplicate_entries_are_rejected(self):
+        sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+        with self.assertRaises(ValueError):
+            CatalogDocument.model_validate({"version": 1, "dapps": [sample, sample]})
+
+    def test_disguised_local_hosts_are_rejected(self):
+        sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+        for url in (
+            "https://0x7f.0x0.0x0.0x1", "https://０ｘ７ｆ.０ｘ０.０ｘ０.０ｘ１",
+            "https://0x7f.0x0.0x0.0x1。", "https://0177.0.0.01",
+            "https://0x7f.0x0.0x0.0x", "https://example.ｌｏｃａｌ",
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                CommunityDapp.model_validate({**sample, "url": url})

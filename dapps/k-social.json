@@ -1,0 +1,9 @@
+{
+  "id": "k-social",
+  "name": "K-Social",
+  "description": "K - Your voice. Your ideas. Uncensored.",
+  "url": "https://k-social.network/",
+  "icon_url": "https://raw.githubusercontent.com/thesheepcat/K/master/public/Kaspa-logo.svg",
+  "category": "social",
+  "layer": "l1"
+}
