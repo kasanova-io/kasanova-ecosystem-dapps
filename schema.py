@@ -1,6 +1,7 @@
 """Listing contract; operational controls are not accepted from contributors."""
 
 import ipaddress
+import re
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
@@ -10,6 +11,7 @@ def public_https_url(value: str) -> str:
     """Validate links without requesting contributor-controlled destinations."""
     uri = urlsplit(value)
     host = (uri.hostname or "").rstrip(".")
+    host = host.encode("idna").decode("ascii").rstrip(".")
     if (
         uri.scheme != "https"
         or not host
@@ -27,7 +29,8 @@ def public_https_url(value: str) -> str:
     except ValueError:
         address = None
     if (address is not None and not address.is_global) or (
-        address is None and host.rsplit(".", 1)[-1].isdigit()
+        address is None
+        and re.fullmatch(r"(?:[0-9]+|0[xX][0-9a-fA-F]*)", host.rsplit(".", 1)[-1])
     ):
         raise ValueError("Private IP addresses are not allowed")
     _ = uri.port

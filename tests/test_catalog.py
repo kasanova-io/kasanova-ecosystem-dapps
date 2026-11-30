@@ -32,3 +32,13 @@ class CatalogTests(unittest.TestCase):
         sample = json.loads((ROOT / "TEMPLATE.json").read_text())
         with self.assertRaises(ValueError):
             CatalogDocument.model_validate({"version": 1, "dapps": [sample, sample]})
+
+    def test_disguised_local_hosts_are_rejected(self):
+        sample = json.loads((ROOT / "TEMPLATE.json").read_text())
+        for url in (
+            "https://0x7f.0x0.0x0.0x1", "https://０ｘ７ｆ.０ｘ０.０ｘ０.０ｘ１",
+            "https://0x7f.0x0.0x0.0x1。", "https://0177.0.0.01",
+            "https://0x7f.0x0.0x0.0x", "https://example.ｌｏｃａｌ",
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                CommunityDapp.model_validate({**sample, "url": url})
