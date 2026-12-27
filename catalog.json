@@ -60,6 +60,16 @@
       "dev_url": "https://testnet.trestly.io",
       "category": "defi",
       "layer": "l1"
+    },
+    {
+      "id": "vestrionis",
+      "name": "Vestrionis",
+      "description": "Fixed-term BNB and USDC liquidity vaults on BNB Smart Chain with soulbound ERC-721 receipts.",
+      "url": "https://vestrionis.io/vault/",
+      "icon_url": "https://vestrionis.io/vestria-icon-512.png",
+      "dev_url": "",
+      "category": "defi",
+      "layer": "l1"
     }
   ]
 }
